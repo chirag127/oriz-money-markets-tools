@@ -9,7 +9,7 @@ last_verified: "2026-12-11"
 
 # Oriz Markets commands
 
-Run from `C:/ws/repos/own/public/oriz-markets`:
+Run from the app folder `C:/ws/repos/own/public/oriz-apps/apps/oriz-markets` (a Git submodule of the `oriz-apps` umbrella repo; it moved there from `repos/own/public/oriz-markets` on 2026-12-11):
 
 - `pnpm typecheck` — strict TypeScript check (`tsc --noEmit`).
 - `pnpm lint` — Biome lint and format check (`biome check .`).

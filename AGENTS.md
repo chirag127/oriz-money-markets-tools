@@ -9,6 +9,13 @@ Free browser-only Indian stock market and mutual fund tools served at `oriz.in/m
 
 Read `okf/index.md` first for architecture, commands and decisions.
 
+## Location
+
+- This repo (`chirag127/oriz-markets`) is a Git submodule of the `chirag127/oriz-apps` umbrella at `apps/oriz-markets`.
+  Workspace path: `C:/ws/repos/own/public/oriz-apps/apps/oriz-markets`.
+- Commit and push here first, then bump the pointer in `oriz-apps`.
+- Kit tarballs come from `C:/ws/repos/own/public/oriz-kit/.tarballs` (`../../../oriz-kit/.tarballs` from here). Copy them into `vendor/`; the build never reads outside this folder.
+
 ## Stack
 
 - Next.js 16.5.1 App Router with `output: 'export'`, `basePath: '/markets'`, `trailingSlash: true`.

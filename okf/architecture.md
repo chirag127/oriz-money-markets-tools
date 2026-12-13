@@ -22,9 +22,14 @@ All routes are statically exported under `basePath: '/markets'` with `trailingSl
 - `/factsheet/`, `/glossary/` — Build-time sleeve notes (migrated from `oriz-portfolio-lab`), regex factsheet extractor, 46-term MiniSearch glossary, and optional client-side AI Q&A.
 - `/privacy/` and `404.html`.
 
+## Location
+
+- Repository `chirag127/oriz-markets`, checked out as a Git submodule of the `chirag127/oriz-apps` umbrella at `apps/oriz-markets` (workspace path `C:/ws/repos/own/public/oriz-apps/apps/oriz-markets`). It moved there from `repos/own/public/oriz-markets` on 2026-12-11.
+- The build has no relative paths outside the app folder. The kit tarballs are copied into `vendor/`, so nothing reads `oriz-kit` at install or build time.
+
 ## Shell and vendored kit
 
-- Vendored tarballs from `oriz-kit/.tarballs/` live in `vendor/` and are installed via `file:` dependencies, matching kit HEAD `83c9487`: `layout` 0.2.0 (collapsible sidebar: 56 px rail, 256 px peek overlay on hover or focus), `oz-ai` 3.0.0 (default chain gpt4free, Pollinations, GrexLabs, on-device, own keys), `ai-settings` 0.2.0, `seo` 0.2.0, `ads` 0.2.0, `consent` 0.2.0. `pnpm-workspace.yaml` overrides `@chirag127/oz-ai` to the vendored 3.0.0 tarball so `ai-settings` uses the same copy.
+- Vendored tarballs from `oriz-kit/.tarballs/` (workspace path `C:/ws/repos/own/public/oriz-kit/.tarballs`, which is `../../../oriz-kit/.tarballs` from this app folder) live in `vendor/` and are installed via `file:` dependencies: `layout` 0.2.1 (collapsible sidebar: 56 px rail, 256 px peek overlay on hover or focus), `oz-ai` 3.0.0 (default chain gpt4free, Pollinations, GrexLabs, on-device, own keys), `ai-settings` 0.2.1, `seo` 0.2.0, `ads` 0.2.0, `consent` 0.2.0. `pnpm-workspace.yaml` overrides `@chirag127/oz-ai` to the vendored 3.0.0 tarball so `ai-settings` uses the same copy.
 - `components/shell/SiteShell.tsx` builds the sidebar on the server; `MarketsShell.tsx` passes `usePathname()` and `next/link` to `@chirag127/layout`.
 - Heavy modules (`recharts` via `LazySeriesChart.tsx`, `@chirag127/ai-settings` + `@chirag127/oz-ai` via `AiPanel.tsx`) load with `next/dynamic({ ssr: false })` to stay well under the 220 KB gzip first-load JS budget.
 

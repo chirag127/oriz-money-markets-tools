@@ -21,6 +21,10 @@ Everything runs locally in your browser with no sign-up and no backend server.
 - **Fund Factsheet Summary:** Curated asset sleeve planning notes, regex factsheet metric extractor, and optional client-side AI Q&A.
 - **Indian Market Glossary:** MiniSearch-powered search over 46 Indian market, mutual fund, IPO and broker terms with optional AI follow-up.
 
+## Repository layout
+
+This repo is one app inside the [oriz-apps](https://github.com/chirag127/oriz-apps) umbrella, where it is the Git submodule `apps/oriz-markets`. Run all commands from this folder (`pnpm install`, `pnpm build`). Shared `@chirag127/*` packages are vendored in `vendor/`.
+
 ## Disclaimer
 
 Educational tools only, not SEBI-registered investment advice. Bundled market data snapshots can be out of date; verify figures with NSE, BSE, AMFI, SEBI and official broker pages.
